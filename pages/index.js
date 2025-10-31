@@ -25,35 +25,97 @@ export default function Home() {
   };
 
   return (
-    <div className="relative w-screen h-screen bg-black overflow-hidden flex items-center justify-center">
+    <div
+      style={{
+        position: "relative",
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+        backgroundColor: "black",
+      }}
+    >
       <video
         ref={videoRef}
         autoPlay
         muted
         playsInline
         onEnded={handleEnded}
-        className="w-full h-full object-cover"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
       />
+
+      {/* Left Arrow */}
       {index > 0 && (
         <button
           onClick={() => setIndex(index - 1)}
-          className="absolute left-10 text-white text-5xl bg-black/50 px-4 py-2 rounded-full"
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "30px",
+            transform: "translateY(-50%)",
+            fontSize: "30px",
+            color: "white",
+            background: "rgba(0, 0, 0, 0.4)",
+            border: "none",
+            borderRadius: "50%",
+            cursor: "pointer",
+            padding: "8px 18px",
+            zIndex: 10,
+          }}
         >
           ⟨
         </button>
       )}
+
+      {/* Right Arrow */}
       {index < videos.length - 1 && (
         <button
           onClick={() => setIndex(index + 1)}
-          className="absolute right-10 text-white text-5xl bg-black/50 px-4 py-2 rounded-full"
+          style={{
+            position: "absolute",
+            top: "50%",
+            right: "30px",
+            transform: "translateY(-50%)",
+            fontSize: "44px",
+            color: "white",
+            background: "rgba(0, 0, 0, 0.4)",
+            border: "none",
+            borderRadius: "50%",
+            cursor: "pointer",
+            padding: "8px 18px",
+            zIndex: 10,
+          }}
         >
           ⟩
         </button>
       )}
+
+      {/* Enter Tour Button */}
       {showEnter && (
         <button
-          onClick={() => (window.location.href = "https://savitarrealty.com/vr/project-name")}
-          className="absolute bottom-16 left-1/2 -translate-x-1/2 text-white text-2xl px-6 py-3 rounded-lg bg-gradient-to-r from-emerald-600 to-sky-400"
+          onClick={() =>
+            (window.location.href = "https://savitarrealty.com/vr/project-name")
+          }
+          style={{
+            position: "absolute",
+            bottom: "60px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            background:
+              "linear-gradient(90deg, #007C77 0%, #00C2FF 100%)",
+            color: "white",
+            fontSize: "30px",
+            fontWeight: 600,
+            border: "none",
+            padding: "14px 36px",
+            borderRadius: "8px",
+            cursor: "pointer",
+            zIndex: 15,
+            boxShadow: "0 0 15px rgba(0, 0, 0, 0.4)",
+          }}
         >
           Enter Tour
         </button>
